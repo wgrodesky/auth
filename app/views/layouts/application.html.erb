@@ -13,11 +13,14 @@
     <p>
       <!-- if no user logged-in, display signup and login links -->
       <!-- else, if user logged-in, display user name and logout link -->
-      <a href="/users/new">Sign Up</a>
+      <%if session["user_id"] == nil %>
+        <a href="/users/new">Sign Up</a>
       |
-      <a href="/login">Login</a>
-      |
-      <a href="/logout">Logout</a>
+        <a href="/login">Login</a>
+      |<% else %>
+        Welcome
+        <a href="/logout">Logout</a>
+      <% end %>
     </p>
 
     <p>

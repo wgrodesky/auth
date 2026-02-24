@@ -1,9 +1,13 @@
 <h1>Do the TODOs</h1>
 
-<form action="/tasks" method="post">
-  <input type="text" name="description">
-  <button>Add new task</button>
-</form>
+<% if @current_user != nil %>
+  <p>User ID: <%= @current_user["id"] %> | Email: <%= @current_user["email"] %></p>
+
+  <form action="/tasks" method="post">
+    <input type="text" name="description">
+    <button>Add new task</button>
+  </form>
+<% end %>
 
 <table>
   <% for task in @tasks %>
@@ -11,12 +15,14 @@
       <td>
         <%= task["description"] %>
       </td>
-      <td>
-        <form action="/tasks/<%= task["id"] %>" method="post">
-          <input type="hidden" name="_method" value="delete">
-          <button>Complete</button>
-        </form>
-      </td>
+      <% if @current_user != nil %>
+        <td>
+          <form action="/tasks/<%= task["id"] %>" method="post">
+            <input type="hidden" name="_method" value="delete">
+            <button>Complete</button>
+          </form>
+        </td>
+      <% end %>
     </tr>
   <% end %>
 </table>
